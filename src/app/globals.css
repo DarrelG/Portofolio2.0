@@ -1,158 +1,80 @@
 @import "tailwindcss";
 
-.body::-webkit-scrollbar {
-  display: none;
+@theme {
+  --font-sans: var(--font-josefin), ui-sans-serif, system-ui, sans-serif;
+  --color-ink-950: #1b1d27;
+  --color-ink-900: #242734;
+  --color-ink-800: #333645;
+  --color-ink-700: #41445a;
+  --color-accent: #fec262;
+  --color-accent-strong: #ffb53d;
 }
 
-body{
-  font-family: 'Josefin Sans', sans-serif;
-  scrollbar-width: none;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ink-950);
 }
 
-.mainContainer{
-  background-color: #333645;
-  height: 75vh;
+body {
+  background-color: var(--color-ink-900);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
 }
 
-.fullName{
-  transform: translateX(-100%);
-  transition: transform 1.4s ease-out;
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink-950);
+}
+
+/* Anchor targets clear the fixed navbar */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Subtle dotted grid used behind the hero */
+.bg-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+}
+
+/* Scroll-reveal (toggled by <Reveal />) */
+.reveal {
   opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-.extraLine{
-  transform: translateX(-500%);
-  transition: transform 1.2s ease-out;
-  background-color: #fec262;
-  border-radius: 0.125rem;
-  opacity: 0;
-}
-
-.socialMedia{
-  transform: translateY(200%);
-  transition: transform 1s ease-out;
-  opacity: 0;
-}
-
-.intro{
-  transform: translateX(100%);
-  opacity: 0;
-}
-
-.title{
-  transform: translateX(75%);
-  opacity: 0;
-
-}
-.desc{
-  transform: translateX(50%);
-  opacity: 0;
-}
-
-.ctas{
-  transform: translateY(300%);
-  opacity: 0;
-  text-transform: uppercase;
-}
-
-.cta {
-  border: none;
-  background: none;
-  cursor: pointer;
-  color: white;
-  transition: transform 1s ease-out;
-}
-
-.cta span {
-  padding-bottom: 7px;
-  letter-spacing: 4px;
-  font-size: 14px;
-  padding-right: 15px;
-}
-
-.cta svg {
-  transform: translateX(-8px);
-  transition: all 0.3s ease;
-}
-
-.cta:hover svg {
-  transform: translateX(0);
-}
-
-.cta:active svg {
-  transform: scale(0.9);
-}
-
-.hover-underline-animation {
-  position: relative;
-  color: orange;
-  padding-bottom: 20px;
-}
-
-.hover-underline-animation:after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  transform: scaleX(0);
-  height: 2px;
-  bottom: 0;
-  left: 0;
-  background-color: orange;
-  transform-origin: bottom right;
-  transition: transform 0.25s ease-out;
-}
-
-.cta:hover .hover-underline-animation:after {
-  transform: scaleX(0.9);
-  transform-origin: bottom left;
-}
-
-#Works{
-  background-color: #242734;
-  height: 75vh;
-}
-
-.groupWork{
-  width: 50%;
-  opacity: 0;
-}
-
-.gw1{
-  transform: translateX(100%);
-}
-
-.gw2{
-  transform: translateX(125%);
-}
-
-.gw3{
-  transform: translateX(150%);
-}
-
-.btn{
-  background-color: #333645;
-  transform: translateY(80%);
-  opacity: 0;
-}
-
-.tech{
-  transform: translateY(20%);
-  opacity: 0;
-  margin-top: -2rem;
-  transition: .5s ease-in;
-}
-
-#Contact{
-  background-color: #333645;
-  height: 90vh;
-}
-
-.slide-in{
-  transform: translateX(0%);
-  transition: .75s ease-out;
+.reveal.is-visible {
   opacity: 1;
+  transform: none;
 }
 
-.aboutme{
-  height: 100vh;
+/* Underline that grows on hover, for text links / CTAs */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+  padding-bottom: 4px;
+}
+
+.group:hover .link-underline,
+.link-underline:hover {
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

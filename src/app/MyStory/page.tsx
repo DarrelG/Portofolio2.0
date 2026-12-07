@@ -1,33 +1,86 @@
-const MyStory = () =>{
-    return(
-        <div>
-            <div className="mainContainer p-10 2xl:p-20 aboutme">
-                
-                <div className="text-gray-500 2xl:ml-40 text-2xl 2xl:w-1/2">
-                    <div className="text-3xl text-white font-bold">About Me</div><br />
-                    <div>— Who am i?</div><br /><br />
-                    <div className="text-justify text-xl">
-                        Hey there, im a Software Engineer and Developer. Currently study at Bina Nusantara University, majoring
-                        Computer Science focusing on Software Engineering. I believe that technology is always evolving so 
-                        we must keep learning to keep up with it. Becoming a developer is certainly not just about learning 
-                        from books or lectures, let&apos;s learn together by connecting with each other and sharing experiences.
-                    </div>
-                    <br />
-                    <div>
-                        <a href="./Darrel's Resume.pdf" download>
-                            <button className="relative flex items-center px-6 py-3 overflow-hidden font-normal text-lg transition-all bg-indigo-500 rounded-md group hover:cursor-pointer">
-                                <span className="absolute top-0 right-0 inline-block w-4 h-4 transition-all duration-500 ease-in-out bg-indigo-700 rounded group-hover:-mr-4 group-hover:-mt-4">
-                                    <span className="absolute top-0 right-0 w-5 h-5 rotate-45 translate-x-1/2 -translate-y-1/2 bg-white" />
-                                </span>
-                                <span className="absolute bottom-0 left-0 w-full h-full transition-all duration-500 ease-in-out delay-200 -translate-x-full bg-indigo-600 rounded-md group-hover:translate-x-0" />
-                                <span className="relative w-full text-left text-white transition-colors duration-200 ease-in-out group-hover:text-white">Download CV</span>
-                            </button>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    )
-}
+import type { Metadata } from "next";
+import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import Socials from "@/components/Socials";
+import { ArrowLeftIcon, DownloadIcon } from "@/components/Icons";
+import { asset, site } from "@/lib/site";
 
-export default MyStory;
+export const metadata: Metadata = {
+  title: "My Story",
+  description: "About Darrel Gautama — Software Engineer and Computer Science student at Bina Nusantara University.",
+};
+
+const facts = [
+  { label: "Based in", value: "Tangerang, Indonesia" },
+  { label: "University", value: "Bina Nusantara University" },
+  { label: "Major", value: "Computer Science — Software Engineering" },
+  { label: "Coding since", value: "2020" },
+];
+
+export default function MyStory() {
+  return (
+    <section className="relative isolate min-h-svh overflow-hidden bg-ink-800 pb-24 pt-32">
+      <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="absolute -left-40 top-20 -z-10 size-[28rem] rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
+
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal>
+          <Link href="/" className="group inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white">
+            <ArrowLeftIcon className="size-4 transition-transform group-hover:-translate-x-1" />
+            Back to home
+          </Link>
+        </Reveal>
+
+        <div className="mt-12 grid gap-16 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <Reveal delay={100}>
+              <p className="mb-4 flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-gray-400">
+                <span className="h-px w-8 bg-accent" />
+                Who am I?
+              </p>
+              <h1 className="text-4xl font-bold sm:text-6xl">
+                About Me<span className="text-accent">.</span>
+              </h1>
+            </Reveal>
+
+            <Reveal delay={200} className="mt-10 space-y-5 text-lg leading-relaxed text-gray-300">
+              <p>
+                Hey there, I&apos;m a <span className="text-white">Software Engineer and Developer</span>. I&apos;m
+                currently studying at Bina Nusantara University, majoring in Computer Science with a focus on
+                Software Engineering.
+              </p>
+              <p>
+                I believe technology is always evolving, so we must keep learning to keep up with it. Becoming a
+                developer is certainly not just about learning from books or lectures — let&apos;s learn together
+                by connecting with each other and sharing experiences.
+              </p>
+            </Reveal>
+
+            <Reveal delay={300} className="mt-10 flex flex-wrap items-center gap-6">
+              <a
+                href={asset(site.resume)}
+                download
+                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-ink-950 transition-colors hover:bg-accent-strong"
+              >
+                <DownloadIcon className="size-4 transition-transform group-hover:translate-y-0.5" />
+                Download CV
+              </a>
+              <Socials />
+            </Reveal>
+          </div>
+
+          <Reveal delay={300}>
+            <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-ink-900/70 p-2 backdrop-blur">
+              {facts.map(({ label, value }) => (
+                <div key={label} className="px-5 py-5">
+                  <dt className="text-xs uppercase tracking-[0.2em] text-gray-500">{label}</dt>
+                  <dd className="mt-2 text-lg text-white">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
