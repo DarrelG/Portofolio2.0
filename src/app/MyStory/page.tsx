@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Socials from "@/components/Socials";
+import Timeline from "@/components/Timeline";
 import { ArrowLeftIcon, DownloadIcon } from "@/components/Icons";
-import { asset, site } from "@/lib/site";
+import { asset, education, experience, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "My Story",
@@ -19,7 +20,7 @@ const facts = [
 
 export default function MyStory() {
   return (
-    <section className="relative isolate min-h-svh overflow-hidden bg-ink-800 pb-24 pt-32">
+    <section className="relative isolate min-h-svh overflow-x-clip bg-ink-800 pb-24 pt-32">
       <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
       <div className="absolute -left-40 top-20 -z-10 size-[28rem] rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
 
@@ -79,6 +80,35 @@ export default function MyStory() {
               ))}
             </dl>
           </Reveal>
+        </div>
+
+        <div id="experience" className="mt-28 grid gap-12 lg:grid-cols-[1fr_2fr]">
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <p className="mb-4 flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-gray-400">
+              <span className="h-px w-8 bg-accent" />
+              Career
+            </p>
+            <h2 className="text-3xl font-bold sm:text-4xl">
+              Experience<span className="text-accent">.</span>
+            </h2>
+            <p className="mt-4 max-w-sm text-gray-400">
+              Where I&apos;ve worked and contributed — from building APIs to mentoring fellow students.
+            </p>
+          </Reveal>
+          <Timeline items={experience} />
+        </div>
+
+        <div className="mt-24 grid gap-12 lg:grid-cols-[1fr_2fr]">
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <p className="mb-4 flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-gray-400">
+              <span className="h-px w-8 bg-accent" />
+              Background
+            </p>
+            <h2 className="text-3xl font-bold sm:text-4xl">
+              Education<span className="text-accent">.</span>
+            </h2>
+          </Reveal>
+          <Timeline items={education} />
         </div>
       </div>
     </section>

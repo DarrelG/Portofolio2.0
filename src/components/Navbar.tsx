@@ -17,6 +17,14 @@ const pageLinks = [
 
 const normalize = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 
+function scrollToSection(id: string) {
+  if (id === "home") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 export default function Navbar() {
   const pathname = normalize(usePathname());
   const isHome = pathname === "/";
@@ -51,6 +59,28 @@ export default function Navbar() {
   // Close the mobile menu on navigation
   useEffect(() => setOpen(false), [pathname]);
 
+  // Arriving on the home page from another page with a hash (e.g. /#works):
+  // wait for the page to paint, then scroll to that section.
+  useEffect(() => {
+    if (!isHome) return;
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = window.setTimeout(() => {
+      scrollToSection(id);
+      setActive(id);
+    }, 80);
+    return () => window.clearTimeout(t);
+  }, [isHome]);
+
+  const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    setOpen(false);
+    if (!isHome) return; // let <Link> go to "/#id"; the effect above scrolls on arrival
+    e.preventDefault();
+    scrollToSection(id);
+    setActive(id);
+    window.history.replaceState(null, "", id === "home" ? window.location.pathname : `#${id}`);
+  };
+
   const linkClass = (isActive: boolean) =>
     `relative px-1 py-2 text-sm tracking-wide transition-colors ${
       isActive ? "text-white" : "text-gray-400 hover:text-white"
@@ -74,7 +104,12 @@ export default function Navbar() {
             const isActive = isHome && active === id;
             return (
               <li key={id}>
-                <Link href={`/#${id}`} className={linkClass(isActive)}>
+                <Link
+                  href={`/#${id}`}
+                  scroll={false}
+                  onClick={(e) => handleSectionClick(e, id)}
+                  className={linkClass(isActive)}
+                >
                   {label}
                   <span
                     className={`absolute -bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-accent transition-opacity ${
@@ -110,19 +145,29 @@ export default function Navbar() {
 
       {open && (
         <ul className="flex flex-col gap-1 border-t border-white/5 px-6 pb-6 pt-2 md:hidden">
-          {[...sectionLinks.map(({ id, label }) => ({ href: `/#${id}`, label })), ...pageLinks].map(
-            ({ href, label }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-gray-300 hover:bg-white/5 hover:text-white"
-                >
-                  {label}
-                </Link>
-              </li>
-            ),
-          )}
+          {sectionLinks.map(({ id, label }) => (
+            <li key={id}>
+              <Link
+                href={`/#${id}`}
+                scroll={false}
+                onClick={(e) => handleSectionClick(e, id)}
+                className="block rounded-lg px-3 py-3 text-gray-300 hover:bg-white/5 hover:text-white"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+          {pageLinks.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-3 py-3 text-gray-300 hover:bg-white/5 hover:text-white"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
         </ul>
       )}
     </header>
