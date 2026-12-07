@@ -24,7 +24,14 @@ export default function Timeline({ items }: { items: TimelineItem[] }) {
               </span>
             </div>
             <h3 className="mt-3 text-xl font-bold text-white">{item.title}</h3>
-            <p className="mt-1 text-gray-400">{item.org}</p>
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <p className="text-gray-400">{item.org}</p>
+              {item.badge && (
+                <span className="rounded-md border border-accent/30 bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">
+                  {item.badge}
+                </span>
+              )}
+            </div>
 
             {item.points.length > 0 && (
               <ul className="mt-4 space-y-2 text-gray-300">

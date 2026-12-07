@@ -32,6 +32,8 @@ export type TimelineItem = {
   period: string;
   current?: boolean;
   type: string;
+  /** Small highlight shown next to the organization, e.g. a GPA */
+  badge?: string;
   points: string[];
   tags?: string[];
 };
@@ -39,10 +41,23 @@ export type TimelineItem = {
 /** Shown on the My Story page, newest first. Edit freely. */
 export const experience: TimelineItem[] = [
   {
+    title: "Fullstack Website Developer",
+    org: "Nutrifood Indonesia",
+    period: "Mar 2026 — Jan 2027",
+    current: true,
+    type: "Internship",
+    points: [
+      "Rolled out centralized error monitoring (Errbit) to 80+ Rails applications organization-wide, replacing a fragmented legacy exception-tracking approach.",
+      "Led a multi-version Rails upgrade (5.x to 8.x) on a production application, modernizing legacy dependencies and completing a full Bootstrap 3-to-5 front-end migration.",
+      "Diagnosed and resolved a silent monitoring failure caused by a default configuration change in a third-party error-tracking library, closing a blind spot in production error visibility.",
+      "Delivered full-stack fixes (Ruby/Rails backend, SCSS/JavaScript frontend) for internal applications that support day-to-day business operations.",
+    ],
+    tags: ["Ruby on Rails", "Errbit", "Bootstrap", "SCSS", "JavaScript", "GitLab"],
+  },
+  {
     title: "Education Activist",
     org: "BINUS Student Learning Community (BSLC)",
-    period: "Sep 2025 — Present",
-    current: true,
+    period: "Sep 2025 — Aug 2026",
     type: "Organization",
     points: [
       "Mentored first-year students in Algorithm & Programming and Discrete Mathematics courses.",
@@ -51,14 +66,14 @@ export const experience: TimelineItem[] = [
     tags: ["Mentoring", "Algorithms", "Discrete Math"],
   },
   {
-    title: "Part-Time Developer",
-    org: "Bina Nusantara IT Division (IT Div)",
+    title: "Backend Website Developer",
+    org: "Bina Nusantara IT Division",
     period: "Mar 2024 — Feb 2025",
     type: "Part-time",
     points: [
-      "Developed RESTful APIs using .NET to manage database operations and optimize data flow.",
-      "Assisted database migration processes using SSMS and Delman, improving data integrity across systems.",
-      "Participated in sprint meetings and team discussions to align project milestones.",
+      "Developed RESTful APIs using .NET to manage database operations and optimize data flow between services.",
+      "Supported database migration processes using SSMS and Delman, improving data integrity across systems.",
+      "Took part in sprint planning and team discussions to keep deliverables aligned with project milestones.",
     ],
     tags: [".NET", "REST API", "SQL Server", "SSMS", "Scrum"],
   },
@@ -71,6 +86,7 @@ export const education: TimelineItem[] = [
     period: "Sep 2023 — Present",
     current: true,
     type: "Bachelor",
+    badge: "GPA 3.51 / 4.00",
     points: ["Specialization in Software Engineering."],
   },
   {

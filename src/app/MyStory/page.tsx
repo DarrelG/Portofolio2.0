@@ -92,7 +92,7 @@ export default function MyStory() {
               Experience<span className="text-accent">.</span>
             </h2>
             <p className="mt-4 max-w-sm text-gray-400">
-              Where I&apos;ve worked and contributed — from building APIs to mentoring fellow students.
+              Where I&apos;ve worked and contributed — from modernizing production Rails apps to building APIs and mentoring fellow students.
             </p>
           </Reveal>
           <Timeline items={experience} />
