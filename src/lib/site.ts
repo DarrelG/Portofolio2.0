@@ -9,7 +9,7 @@ export const site = {
   role: "Software Engineer & Developer",
   location: "Tangerang, Indonesia",
   email: "gautamadarrel06@gmail.com",
-  resume: "Darrel's Resume.pdf",
+  resume: "Darrel_Gautama_Resume.pdf",
   socials: {
     github: "https://github.com/DarrelG",
     instagram: "https://www.instagram.com/darrel06_/",
