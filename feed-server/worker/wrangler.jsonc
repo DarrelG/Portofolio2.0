@@ -1,0 +1,13 @@
+{
+  // Public front door for the feed API: https://portfolio-feed.<account>.workers.dev
+  // Forwards every request through the "portfolio-feed" Cloudflare Tunnel to the
+  // api container on the home server (Workers VPC service: host "api", HTTP port 8787).
+  "name": "portfolio-feed",
+  "main": "index.js",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vpc_services": [
+    { "binding": "FEED_API", "service_id": "01a2c505-028d-75b1-94c1-94aabbfd89c5", "remote": true }
+  ]
+}

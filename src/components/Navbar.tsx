@@ -13,6 +13,7 @@ const sectionLinks = [
 const pageLinks = [
   { href: "/MyStory/", label: "My Story" },
   { href: "/MyProject/", label: "Projects" },
+  { href: "/Feed/", label: "Feed" },
   { href: "/Terminal/", label: "Terminal" },
 ];
 

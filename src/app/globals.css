@@ -136,6 +136,30 @@ section[id] {
     0 0 90px -30px rgb(254 194 98 / 0.25);
 }
 
+/* Feed: posts slide in, the like heart pops, "new posts" drops down */
+.feed-post,
+.feed-thumb {
+  animation: entry-in 0.35s ease-out;
+}
+.like-pop {
+  display: inline-flex;
+  animation: like-pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1.4);
+}
+@keyframes like-pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+.feed-fresh {
+  animation: fresh-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes fresh-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
 /* Countdown bar on the active <ShotStack /> chip */
 @keyframes shotstack-progress {
   from {
@@ -161,7 +185,11 @@ section[id] {
     animation: none;
   }
   .type-caret,
-  .terminal-entry {
+  .terminal-entry,
+  .feed-post,
+  .feed-thumb,
+  .like-pop,
+  .feed-fresh {
     animation: none;
   }
 }

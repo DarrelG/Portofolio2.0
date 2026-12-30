@@ -1,0 +1,81 @@
+# Feed for the portfolio site, on the home server. Separate from Yescake:
+# its own database, network, volumes and Cloudflare tunnel.
+# Settings and secrets live in .env next to this file (see env.example).
+name: portfolio-feed
+
+services:
+  api:
+    build: .
+    image: portfolio-feed-api:local
+    container_name: feed-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://feed:${POSTGRES_PASSWORD:?set in .env}@db:5432/feed
+      PUBLIC_URL: ${PUBLIC_URL:?set in .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?set in .env}
+      ADMIN_USERS: ${ADMIN_USERS:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
+    # Localhost only, for checks on the server. Visitors arrive through the tunnel.
+    ports:
+      - "127.0.0.1:8787:8787"
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    mem_limit: 384m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  db:
+    image: postgres:17-alpine
+    container_name: feed-db
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      POSTGRES_USER: feed
+      POSTGRES_DB: feed
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # No published port: only the api container can reach it.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U feed -d feed"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  # Outbound-only connection to Cloudflare. Its public hostname -> http://api:8787
+  # is set in the Cloudflare dashboard. Started by deploy.sh once TUNNEL_TOKEN is set.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: feed-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: [api]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+volumes:
+  pgdata:
+  uploads:
