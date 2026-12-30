@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { featured, github } from "@/lib/site";
 import { ArrowRightIcon, GitHubIcon } from "./Icons";
 
-type Repo = {
+export type Repo = {
   id: number;
   name: string;
   full_name: string;
@@ -44,7 +44,7 @@ const languageColors: Record<string, string> = {
 };
 
 /** "BadminKuy" → "BadminKuy", "email-spam_detector" → "Email Spam Detector" */
-const prettyName = (name: string) =>
+export const prettyName = (name: string) =>
   /[-_]/.test(name)
     ? name
         .split(/[-_]+/)
@@ -56,7 +56,7 @@ const prettyName = (name: string) =>
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
-async function fetchRepos(): Promise<Repo[]> {
+export async function fetchRepos(): Promise<Repo[]> {
   try {
     const cached = sessionStorage.getItem(CACHE_KEY);
     if (cached) {

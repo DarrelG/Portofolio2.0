@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Socials from "@/components/Socials";
 import ShotStack from "@/components/ShotStack";
+import Spotlight from "@/components/Spotlight";
 import { ArrowRightIcon, DownloadIcon, GitHubIcon, MailIcon } from "@/components/Icons";
 import { asset, featured, site } from "@/lib/site";
 
@@ -25,15 +26,36 @@ function CodeCard() {
           <span className="size-3 rounded-full bg-[#28c840]" />
           <span className="ml-3 text-xs text-gray-500">darrel.ts</span>
         </div>
+        {/* Each line "types" in after the one before it (see .type-line in globals.css) */}
         <pre className="overflow-x-auto p-6 font-mono text-[13px] leading-7 sm:text-sm">
           <code>
-            <span className="text-[#c792ea]">const</span> <span className="text-[#82aaff]">darrel</span> = {"{"}
-            {"\n"}  role: <span className="text-[#c3e88d]">&quot;Software Engineer&quot;</span>,
-            {"\n"}  based: <span className="text-[#c3e88d]">&quot;Tangerang&quot;</span>,
-            {"\n"}  study: <span className="text-[#c3e88d]">&quot;Computer Science&quot;</span>,
-            {"\n"}  codingSince: <span className="text-accent">2020</span>,
-            {"\n"}  keepLearning: <span className="text-[#ff9cac]">true</span>,
-            {"\n"}{"}"};
+            {[
+              <>
+                <span className="text-[#c792ea]">const</span> <span className="text-[#82aaff]">darrel</span> = {"{"}
+              </>,
+              <>
+                {"  "}role: <span className="text-[#c3e88d]">&quot;Software Engineer&quot;</span>,
+              </>,
+              <>
+                {"  "}based: <span className="text-[#c3e88d]">&quot;Tangerang&quot;</span>,
+              </>,
+              <>
+                {"  "}study: <span className="text-[#c3e88d]">&quot;Computer Science&quot;</span>,
+              </>,
+              <>
+                {"  "}codingSince: <span className="text-accent">2020</span>,
+              </>,
+              <>
+                {"  "}keepLearning: <span className="text-[#ff9cac]">true</span>,
+              </>,
+              <>
+                {"}"};<span className="type-caret" aria-hidden="true" />
+              </>,
+            ].map((line, i) => (
+              <span key={i} className="type-line" style={{ "--i": i } as React.CSSProperties}>
+                {line}
+              </span>
+            ))}
           </code>
         </pre>
       </div>
@@ -47,6 +69,7 @@ export default function Home() {
       {/* ───────────── Hero ───────────── */}
       <section id="home" className="relative isolate flex min-h-svh items-center overflow-hidden bg-ink-800">
         <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
+        <Spotlight />
         <div className="absolute -right-40 -top-40 -z-10 size-[32rem] rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
 
         <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-6 pb-20 pt-32 lg:grid-cols-[1.2fr_1fr]">
@@ -89,6 +112,13 @@ export default function Home() {
                   <DownloadIcon className="size-4" />
                   Download CV
                 </a>
+                <Link
+                  href="/Terminal/"
+                  className="group inline-flex items-center gap-2 px-2 py-3 font-mono text-sm text-gray-400 transition-colors hover:text-accent"
+                >
+                  <span className="text-accent">&gt;_</span>
+                  <span className="link-underline">try the terminal</span>
+                </Link>
               </div>
             </Reveal>
             <Reveal delay={500}>
@@ -137,7 +167,7 @@ export default function Home() {
               <p className="mt-3 text-lg text-gray-200">{featured.tagline}</p>
               <p className="mt-5 leading-relaxed text-gray-400">{featured.summary}</p>
 
-              <ul className="mt-6 space-y-2.5 text-sm text-gray-300">
+              <ul className="stagger mt-6 space-y-2.5 text-sm text-gray-300">
                 {featured.points.map((p) => (
                   <li key={p} className="flex gap-3">
                     <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
@@ -147,7 +177,7 @@ export default function Home() {
               </ul>
 
               <p className="mt-8 text-sm uppercase tracking-[0.2em] text-gray-500">Tech stack</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
+              <ul className="stagger mt-4 flex flex-wrap gap-2">
                 {featured.stack.map((t) => (
                   <li
                     key={t}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const sectionLinks = [
   { id: "home", label: "Home" },
@@ -13,7 +13,13 @@ const sectionLinks = [
 const pageLinks = [
   { href: "/MyStory/", label: "My Story" },
   { href: "/MyProject/", label: "Projects" },
+  { href: "/Terminal/", label: "Terminal" },
 ];
+
+/** Small ">_" mark next to the Terminal link */
+const TermMark = () => (
+  <span className="mr-1.5 rounded bg-white/10 px-1 font-mono text-[10px] text-accent">&gt;_</span>
+);
 
 const normalize = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 
@@ -31,10 +37,15 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
+  const progress = useRef<HTMLDivElement>(null);
 
-  // Solid background once the page is scrolled
+  // Solid background once the page is scrolled, and the reading-progress line
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -124,6 +135,7 @@ export default function Navbar() {
           {pageLinks.map(({ href, label }) => (
             <li key={href}>
               <Link href={href} className={linkClass(pathname === href)}>
+                {href === "/Terminal/" && <TermMark />}
                 {label}
               </Link>
             </li>
@@ -164,12 +176,19 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block rounded-lg px-3 py-3 text-gray-300 hover:bg-white/5 hover:text-white"
               >
+                {href === "/Terminal/" && <TermMark />}
                 {label}
               </Link>
             </li>
           ))}
         </ul>
       )}
+
+      <div
+        ref={progress}
+        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent/40 via-accent to-accent-strong"
+        aria-hidden="true"
+      />
     </header>
   );
 }
