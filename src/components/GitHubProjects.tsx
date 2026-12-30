@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useState } from "react";
-import { github } from "@/lib/site";
+import { featured, github } from "@/lib/site";
 import { ArrowRightIcon, GitHubIcon } from "./Icons";
 
 type Repo = {
@@ -79,6 +79,8 @@ async function fetchRepos(): Promise<Repo[]> {
   const all = (await res.json()) as Repo[];
   const repos = all
     .filter((r) => !r.fork && r.topics?.includes(github.topic))
+    // already shown as the featured card above the list
+    .filter((r) => r.name.toLowerCase() !== featured.repo.toLowerCase())
     .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at));
 
   try {

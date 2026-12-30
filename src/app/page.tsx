@@ -1,9 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Socials from "@/components/Socials";
-import { ArrowRightIcon, DownloadIcon, MailIcon } from "@/components/Icons";
-import { asset, site, techStack } from "@/lib/site";
+import ShotStack from "@/components/ShotStack";
+import { ArrowRightIcon, DownloadIcon, GitHubIcon, MailIcon } from "@/components/Icons";
+import { asset, featured, site } from "@/lib/site";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -119,46 +119,36 @@ export default function Home() {
             <h2 className="text-3xl font-bold sm:text-4xl">Project Highlight</h2>
           </Reveal>
 
-          <div className="mt-14 grid items-center gap-14 lg:grid-cols-2">
+          <div className="mt-14 grid items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
             {/* Screenshot collage */}
-            <Reveal className="relative order-1 pb-16 pr-10 sm:pb-24 sm:pr-16">
-              <figure className="group relative z-10 overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/50">
-                <img
-                  src={asset("image1.png")}
-                  alt="ImpactHub landing page"
-                  className="aspect-[1889/925] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </figure>
-              <figure className="absolute bottom-0 right-0 w-3/5 overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/50 transition-transform duration-500 hover:z-20 hover:-translate-y-2">
-                <img
-                  src={asset("image2.png")}
-                  alt="ImpactHub services page"
-                  className="aspect-[1888/1046] w-full object-cover"
-                />
-              </figure>
-              <figure className="absolute -bottom-6 left-6 hidden w-2/5 overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/50 transition-transform duration-500 hover:z-20 hover:-translate-y-2 sm:block">
-                <img
-                  src={asset("image3.png")}
-                  alt="ImpactHub activity page"
-                  className="aspect-[1890/1071] w-full object-cover"
-                />
-              </figure>
+            <Reveal className="order-1">
+              <ShotStack shots={featured.shots.map((s) => ({ ...s, src: asset(s.src) }))} />
             </Reveal>
 
             {/* Description */}
             <Reveal delay={150} className="order-2">
-              <span className="inline-block rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
-                College Project
-              </span>
-              <h3 className="mt-5 text-4xl font-bold">ImpactHub</h3>
-              <p className="mt-5 leading-relaxed text-gray-400">
-                ImpactHub is my college assignment for the Software Engineering course — a platform where people
-                can find volunteer events, either as a participant or as an organizer.
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-block rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
+                  {featured.kind}
+                </span>
+                <span className="text-xs text-gray-500">{featured.version}</span>
+              </div>
+              <h3 className="mt-5 text-4xl font-bold">{featured.name}</h3>
+              <p className="mt-3 text-lg text-gray-200">{featured.tagline}</p>
+              <p className="mt-5 leading-relaxed text-gray-400">{featured.summary}</p>
+
+              <ul className="mt-6 space-y-2.5 text-sm text-gray-300">
+                {featured.points.map((p) => (
+                  <li key={p} className="flex gap-3">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
 
               <p className="mt-8 text-sm uppercase tracking-[0.2em] text-gray-500">Tech stack</p>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {techStack.map((t) => (
+                {featured.stack.map((t) => (
                   <li
                     key={t}
                     className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-gray-300"
@@ -168,13 +158,30 @@ export default function Home() {
                 ))}
               </ul>
 
-              <Link
-                href="/MyProject/"
-                className="group mt-10 inline-flex items-center gap-2 font-semibold text-accent"
-              >
-                <span className="link-underline">See more projects</span>
-                <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a
+                  href={featured.download}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-accent-strong"
+                >
+                  <DownloadIcon className="size-4" />
+                  Download
+                </a>
+                <a
+                  href={featured.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 hover:text-white"
+                >
+                  <GitHubIcon className="size-4" />
+                  Source
+                </a>
+                <Link href="/MyProject/" className="group inline-flex items-center gap-2 text-sm font-semibold text-accent">
+                  <span className="link-underline">See more projects</span>
+                  <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
             </Reveal>
           </div>
         </div>

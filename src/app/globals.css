@@ -68,6 +68,16 @@ section[id] {
   background-size: 100% 2px;
 }
 
+/* Countdown bar on the active <ShotStack /> chip */
+@keyframes shotstack-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

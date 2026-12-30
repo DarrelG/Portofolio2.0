@@ -98,6 +98,32 @@ export const education: TimelineItem[] = [
   },
 ];
 
+/** The project shown in "Project Highlight" on the home page and first on the Projects page. */
+export const featured = {
+  name: "Central Servers",
+  /** GitHub repo name, so the live GitHub list does not show it twice */
+  repo: "Central-Servers",
+  kind: "Desktop App · Open Source",
+  tagline: "Monitor all your servers from one screen.",
+  summary:
+    "A desktop app that opens a terminal on your Ubuntu servers and shows live CPU, memory, GPU, temperature and battery usage next to it. It connects over plain SSH, so nothing has to be installed on the server.",
+  points: [
+    "Several servers side by side, each with its own terminal, files (SFTP), Docker and open-ports view",
+    "A desktop mode where every tool opens in its own window, with a dock and live monitor charts",
+    "Instant file search from an index kept on your PC; passwords stay in the system's password store",
+    "About 2 MB installer for Windows, macOS and Linux, built and released by GitHub Actions",
+  ],
+  stack: ["Rust", "Tauri 2", "russh (SSH)", "SFTP", "xterm.js", "JavaScript", "GitHub Actions"],
+  version: "v2.0.1",
+  source: "https://github.com/DarrelG/Central-Servers",
+  download: "https://github.com/DarrelG/Central-Servers/releases/latest",
+  shots: [
+    { src: "projects/central-servers/workspace.webp", label: "Terminal + live stats", alt: "Central Servers with two servers side by side: a terminal and the open ports list, with CPU and memory charts" },
+    { src: "projects/central-servers/desktop.webp", label: "Desktop mode", alt: "Central Servers desktop mode with Monitor and Terminal windows, an app dock and live CPU, memory and GPU graphs" },
+    { src: "projects/central-servers/docker.webp", label: "Docker manager", alt: "Central Servers Docker view listing containers with status, ports, CPU and memory usage" },
+  ],
+};
+
 export const techStack = [
   "Next.js",
   "Vercel",
