@@ -73,8 +73,8 @@ jobs:
         env:
           # Site is served from https://darrelg.github.io/Portofolio2.0/
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          # Feed API on the home server (repo Settings -> Secrets and variables -> Actions -> Variables)
-          NEXT_PUBLIC_FEED_API: ${{ vars.FEED_API_URL }}
+          # Feed API (Worker in front of the home server). Override with the FEED_API_URL repo variable.
+          NEXT_PUBLIC_FEED_API: ${{ vars.FEED_API_URL || 'https://portfolio-feed.darrelg.workers.dev' }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
