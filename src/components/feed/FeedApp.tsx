@@ -219,7 +219,7 @@ export default function FeedApp() {
           ) : (
             <span className="flex items-center gap-1.5 text-xs text-gray-500">
               <span className={`size-1.5 rounded-full ${offline ? "bg-gray-500" : "animate-pulse bg-emerald-400"}`} />
-              {offline ? "offline" : "live from my home server"}
+              {offline ? "offline" : "Online"}
             </span>
           )}
         </div>

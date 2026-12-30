@@ -1,11 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import GitHubProjects from "@/components/GitHubProjects";
 import ShotStack from "@/components/ShotStack";
 import { ArrowLeftIcon, ArrowRightIcon, GitHubIcon } from "@/components/Icons";
-import { asset, featured, techStack } from "@/lib/site";
+import { asset, featured } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -38,81 +36,57 @@ export default function MyProject() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <Reveal delay={120} className="md:col-span-2">
-            <article className="grid items-center gap-10 overflow-hidden rounded-2xl border border-accent/30 bg-ink-900 p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr]">
-              <ShotStack shots={featured.shots.map((s) => ({ ...s, src: asset(s.src) }))} interval={6000} />
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                  Featured · {featured.kind}
-                </span>
-                <h2 className="mt-3 text-3xl font-bold">{featured.name}</h2>
-                <p className="mt-3 text-gray-400">{featured.summary}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {featured.stack.map((t) => (
-                    <li key={t} className="rounded-md bg-white/5 px-2.5 py-1 text-xs text-gray-300">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-semibold">
-                  <a
-                    href={featured.source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-gray-300 hover:text-white"
-                  >
-                    <GitHubIcon className="size-4" />
-                    Source
-                  </a>
-                  <a
-                    href={featured.download}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/dl inline-flex items-center gap-2 text-accent"
-                  >
-                    <span className="link-underline">Download {featured.version}</span>
-                    <ArrowRightIcon className="size-4 transition-transform group-hover/dl:translate-x-1" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          </Reveal>
+        <Reveal delay={120} className="mt-14">
+          <article className="grid items-center gap-10 overflow-hidden rounded-2xl border border-accent/30 bg-ink-900 p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr]">
+            <ShotStack shots={featured.shots.map((s) => ({ ...s, src: asset(s.src) }))} interval={6000} />
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+                Featured · {featured.kind}
+              </span>
+              <h2 className="mt-3 text-3xl font-bold">{featured.name}</h2>
+              <p className="mt-2 text-lg text-gray-200">{featured.tagline}</p>
+              <p className="mt-3 text-gray-400">{featured.summary}</p>
 
-          <Reveal delay={150}>
-            <article className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-ink-900 transition-colors hover:border-accent/40">
-              <div className="overflow-hidden">
-                <img
-                  src={asset("image1.png")}
-                  alt="ImpactHub landing page"
-                  className="aspect-video w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-6 sm:p-8">
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent">College Project</span>
-                <h2 className="mt-3 text-2xl font-bold">ImpactHub</h2>
-                <p className="mt-3 text-gray-400">
-                  A platform where people can find volunteer events, either as a participant or as an organizer.
-                  Built for the Software Engineering course.
-                </p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {techStack.map((t) => (
-                    <li key={t} className="rounded-md bg-white/5 px-2.5 py-1 text-xs text-gray-300">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </Reveal>
+              <ul className="stagger mt-6 space-y-2.5 text-sm text-gray-300">
+                {featured.points.map((p) => (
+                  <li key={p} className="flex gap-3">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
 
-          <GitHubProjects />
-        </div>
+              <ul className="stagger mt-6 flex flex-wrap gap-2">
+                {featured.stack.map((t) => (
+                  <li key={t} className="rounded-md bg-white/5 px-2.5 py-1 text-xs text-gray-300">
+                    {t}
+                  </li>
+                ))}
+              </ul>
 
-        <p className="mt-10 flex items-center justify-center gap-2 text-xs text-gray-500">
-          <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-          Synced live from GitHub
-        </p>
+              <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-semibold">
+                <a
+                  href={featured.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-gray-300 hover:text-white"
+                >
+                  <GitHubIcon className="size-4" />
+                  Source
+                </a>
+                <a
+                  href={featured.download}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/dl inline-flex items-center gap-2 text-accent"
+                >
+                  <span className="link-underline">Download {featured.version}</span>
+                  <ArrowRightIcon className="size-4 transition-transform group-hover/dl:translate-x-1" />
+                </a>
+              </div>
+            </div>
+          </article>
+        </Reveal>
       </div>
     </section>
   );
